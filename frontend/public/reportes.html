@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reportes - SimpliCode</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .seccion-tabla {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f0f0f0;
+    }
+
+    #tabla-errores {
+      height: 50%;
+    }
+
+    .espacio-reservado {
+      height: 40%;
+      border: 2px dashed #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <h1>📋 Tabla de errores</h1>
+
+  <div class="seccion-tabla">
+    <table id="tabla-errores">
+      <!-- Se llenará dinámicamente -->
+    </table>
+  </div>
+
+  <div class="espacio-reservado">
+    Aquí irá otra tabla (símbolos, tokens, etc.)
+  </div>
+
+  <script>
+    const datos = JSON.parse(localStorage.getItem("reporte") || "{}");
+    const errores = datos.errores || [];
+
+    function renderizarTablaErrores(errores) {
+      const tabla = document.getElementById("tabla-errores");
+      tabla.innerHTML = `
+        <tr>
+          <th>Tipo</th>
+          <th>Descripción</th>
+          <th>Línea</th>
+          <th>Columna</th>
+        </tr>
+      `;
+
+      errores.forEach(([tipo, descripcion, linea, columna]) => {
+        tabla.innerHTML += `
+          <tr>
+            <td>${tipo}</td>
+            <td>${descripcion}</td>
+            <td>${linea}</td>
+            <td>${columna}</td>
+          </tr>
+        `;
+      });
+    }
+
+    renderizarTablaErrores(errores);
+  </script>
+</body>
+</html>
