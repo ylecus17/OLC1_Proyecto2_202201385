@@ -34,11 +34,13 @@ class DeclaracionVector {
       }
     }
 
-    entorno.guardar(this.id, {
-      tipo: this.tipo,
-      valor: estructura,
-      dimensiones: this.dimensiones
-    });
+   entorno.declarar({
+  id: this.id,
+  tipo: this.tipo,
+  valor: estructura,
+  dimensiones: this.dimensiones
+}, this.linea, this.columna);
+
 
     console.log(`📦 Vector declarado: ${this.id} →`, estructura);
   }

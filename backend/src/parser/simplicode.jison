@@ -17,6 +17,14 @@
 const { Ternario } = require('../Clases/expresiones/Ternario.js');
 const {Casteo} =require('../Clases/expresiones/Casteo.js');
 const { IncrementoDecremento } = require('../Clases/instrucciones/IncrementoDecremento.js');
+const { DeclaracionVector } = require('../Clases/instrucciones/DeclaracionVector.js');
+ const { ReasignacionVector } = require('../Clases/instrucciones/ReasignacionVector.js');
+ const { AccesoVector } = require('../Clases/expresiones/AccesoVector.js');
+const { Si } = require('../Clases/sentencias/Si.js');
+const { Mientras } = require('../Clases/sentencias/Mientras.js');
+const { Para } = require('../Clases/sentencias/Para.js');
+const { Hacer } = require('../Clases/sentencias/Hacer.js');
+
 
 %}
 
@@ -27,6 +35,13 @@ const { IncrementoDecremento } = require('../Clases/instrucciones/IncrementoDecr
 \n                         /* skip newline */
 \/\/[^\n]*                 /* skip single-line comment */
 \/\*[^]*?\*\/              /* skip multi-line comment */
+"si"                        return 'TK_si';
+"o si"                   return 'TK_oSi';
+"de lo contrario"     return 'TK_deLoContrario';
+"mientras"                  return 'TK_mientras';
+"hacer"                     return 'TK_hacer';
+"para"                      return 'TK_para';
+"hasta que"              return 'TK_hastaQue';
 
 "entero"                  return 'TK_entero';
 "decimal"                 return 'TK_decimal';
@@ -73,6 +88,8 @@ const { IncrementoDecremento } = require('../Clases/instrucciones/IncrementoDecr
 ">"                       return 'TK_mayor';
 "["                       return 'TK_corcheteAbre';
 "]"                       return 'TK_corcheteCierra';
+"{" return 'TK_llaveAbre';
+"}" return 'TK_llaveCierra';
 
 
 .                         agregarError(new Error(yylloc.first_line, yylloc.first_column, TipoError.LEXICO, `Caracter no reconocido «${yytext}»`));
@@ -100,6 +117,10 @@ INSTRUCCION
     : DECLARACION_VAR             { $$ = $1; }
     | REASIGNACION TK_puntoComa   { $$ = [$1]; }
     | IMPRIMIR TK_puntoComa       { $$ = [$1]; }
+    | SENTENCIA_SI { $$ = [$1]; }
+    | SENTENCIA_MIENTRAS { $$ = [$1]; }
+    | SENTENCIA_PARA { $$ = [$1]; }
+    | SENTENCIA_HACER { $$ = [$1]; }
     | TK_id TK_incremento TK_puntoComa {
     $$ = [new IncrementoDecremento(@1.first_line, @1.first_column, $1, '++')];
 }
@@ -131,6 +152,7 @@ DECLARACION_VECTOR
 
   | TIPO TK_corcheteAbre TK_corcheteCierra TK_corcheteAbre TK_corcheteCierra TK_id TK_asignacion TK_corcheteAbre LISTA_LISTAS_EXPRESIONES TK_corcheteCierra
     { $$ = [new DeclaracionVector(@1.first_line, @1.first_column, $6, $1, 2, $9)]; }
+    ;
 
 DECLARACION_MULTIPLE
     : TIPO LISTA_IDS                   { $$ = $2.map(id => new DeclaracionID(@1.first_line, @1.first_column, id, $1, null)); }
@@ -154,6 +176,24 @@ LISTA_IDS
     : TK_id                   { $$ = [$1]; }
     | LISTA_IDS TK_coma TK_id { $$ = $1.concat([$3]); }
     ;
+SENTENCIA_SI
+  : TK_si TK_parAbre EXPRESION TK_parCierra TK_llaveAbre INSTRUCCIONES TK_llaveCierra LISTA_O_SI_DE_LO_CONTRARIO
+    {
+      console.log("🎯 Nodo SI generado en línea", @1.first_line);
+      $$ = new Si(@1.first_line, @1.first_column, $3, $6, $8.bloqueOSi, $8.instruccionesElse);
+    }
+  ;
+
+LISTA_O_SI_DE_LO_CONTRARIO
+  : TK_oSi TK_parAbre EXPRESION TK_parCierra TK_llaveAbre INSTRUCCIONES TK_llaveCierra LISTA_O_SI_DE_LO_CONTRARIO
+      { $$ = { bloqueOSi: { condicion: $3, instrucciones: $6 }, instruccionesElse: $8?.instruccionesElse || null }; }
+
+  | TK_deLoContrario TK_llaveAbre INSTRUCCIONES TK_llaveCierra
+      { $$ = { bloqueOSi: null, instruccionesElse: $3 }; }
+
+  | /* vacío */
+      { $$ = { bloqueOSi: null, instruccionesElse: null }; }
+  ;
 
 LISTA_EXPRESIONES
     : EXPRESION                       { $$ = [$1]; }
@@ -210,13 +250,14 @@ ACCESO_VECTOR
 
   | TK_id TK_corcheteAbre EXPRESION TK_corcheteCierra TK_corcheteAbre EXPRESION TK_corcheteCierra
     { $$ = new AccesoVector(@1.first_line, @1.first_column, $1, [$3, $6]); }
+    ;
 LISTA_LISTAS_EXPRESIONES
   : TK_corcheteAbre LISTA_EXPRESIONES TK_corcheteCierra
     { $$ = [ $2 ]; }
 
   | LISTA_LISTAS_EXPRESIONES TK_coma TK_corcheteAbre LISTA_EXPRESIONES TK_corcheteCierra
     { $$ = $1.concat([ $4 ]); }
-
+;
 TIPO
     : TK_entero   { $$ = Tipo.ENTERO; }
     | TK_decimal  { $$ = Tipo.DECIMAL; }

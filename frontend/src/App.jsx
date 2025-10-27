@@ -33,6 +33,11 @@ let ventanaReportes = null;
     console.error(error);
   }
 };
+const handleLimpiar = () => {
+  setInputText("");
+  setOutputText("");
+};
+
 
 
 const handleReportesClick = () => {
@@ -57,10 +62,12 @@ const handleReportesClick = () => {
   return (
     <div className="app">
       <TopBar
-        onArchivoClick={() => setShowFileMenu(!showFileMenu)}
-        onExecute={handleExecute}
-        onReportesClick={handleReportesClick}
-      />
+  onArchivoClick={() => setShowFileMenu(!showFileMenu)}
+  onExecute={handleExecute}
+  onReportesClick={handleReportesClick}
+  onLimpiar={handleLimpiar}
+/>
+
 
       {showFileMenu && (
         <div className="menu-archivo">

@@ -4,7 +4,6 @@ body, html, #root {
   padding: 0;
   height: 100%;
   font-family: Arial, sans-serif;
-  
 }
 
 .app {
@@ -17,11 +16,28 @@ body, html, #root {
 /* TopBar */
 .topbar {
   display: flex;
+  justify-content: space-between;
   align-items: center;
   background-color: #F5B027;
   color: white;
   padding: 10px 15px;
+}
+
+.topbar-buttons {
+  display: flex;
   gap: 10px;
+}
+
+.topbar-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-title h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
 }
 
 .topbar button {
@@ -45,10 +61,17 @@ body, html, #root {
   background-color: #1b5e20;
 }
 
-.topbar h1 {
-  margin-left: auto;
-  font-size: 1.1rem;
-  font-weight: 600;
+.btn-limpiar {
+  background-color: #e67e22;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-limpiar:hover {
+  background-color: #d35400;
 }
 
 /* Menú de Archivo */
@@ -87,7 +110,7 @@ body, html, #root {
   overflow: hidden;
 }
 
-/* Cada editor */
+/* Editor */
 .editor {
   flex: 1;
   display: flex;
@@ -106,6 +129,12 @@ body, html, #root {
   border-bottom: 1px solid #ccc;
 }
 
+.editor-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
 .editor textarea {
   flex: 1;
   resize: none;
@@ -116,12 +145,8 @@ body, html, #root {
   font-size: 0.9rem;
   overflow: auto;
 }
-.editor-body {
-  display: flex;
-  flex: 1;
-  overflow: hidden;
-}
 
+/* Numeración de líneas */
 .line-numbers {
   width: 40px;
   background-color: #f0f0f0;
