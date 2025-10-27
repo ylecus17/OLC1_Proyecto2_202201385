@@ -54,8 +54,29 @@ const { Hacer } = require('../Clases/sentencias/Hacer.js');
 "falso"                   return 'TK_false';
 "imprimir"                return 'TK_imprimir';
 "vector" return 'TK_vector';
-\"([^\"\\]|\\.)*\"        yytext = yytext.slice(1, -1); return 'TK_string';
-\'([^\'\\]|\\.)\'         yytext = yytext.slice(1, -1); return 'TK_char';
+\"([^\"\\]|\\.)*\" {
+  // Quita las comillas externas
+  yytext = yytext.slice(1, -1);
+  // Reemplaza secuencias de escape
+  yytext = yytext
+    .replace(/\\n/g, '\n')
+    .replace(/\\t/g, '\t')
+    .replace(/\\'/g, "'")
+    .replace(/\\"/g, '"')
+    .replace(/\\\\/g, '\\');
+  return 'TK_string';
+}
+
+\'([^\'\\]|\\.)\' {
+  yytext = yytext.slice(1, -1);
+  yytext = yytext
+    .replace(/\\n/g, '\n')
+    .replace(/\\t/g, '\t')
+    .replace(/\\'/g, "'")
+    .replace(/\\"/g, '"')
+    .replace(/\\\\/g, '\\');
+  return 'TK_char';
+}
 
 [0-9]+\.[0-9]+            return 'TK_double';
 [0-9]+                    return 'TK_int';
@@ -97,9 +118,14 @@ const { Hacer } = require('../Clases/sentencias/Hacer.js');
 /lex
 
 %start INICIO
-
+%left TK_or       // menor precedencia
+%left TK_and      // más fuerte que TK_or
+%right TK_not     // más fuerte que TK_and
+%left TK_igual TK_diferente TK_menor TK_mayor TK_menorIgual TK_mayorIgual
 %left TK_mas TK_menos
-%left TK_multiplicacion TK_division
+%left TK_multiplicacion TK_division TK_modulo
+%right TK_potencia
+
 
 %%
 
@@ -114,26 +140,25 @@ INSTRUCCIONES
     ;
 
 INSTRUCCION
-    : DECLARACION_VAR             { $$ = $1; }
-    | REASIGNACION TK_puntoComa   { $$ = [$1]; }
-    | IMPRIMIR TK_puntoComa       { $$ = [$1]; }
-    | SENTENCIA_SI { $$ = [$1]; }
-    | SENTENCIA_MIENTRAS { $$ = [$1]; }
-    | SENTENCIA_PARA { $$ = [$1]; }
-    | SENTENCIA_HACER { $$ = [$1]; }
-    | TK_id TK_incremento TK_puntoComa {
-    $$ = [new IncrementoDecremento(@1.first_line, @1.first_column, $1, '++')];
-}
-| TK_id TK_decremento TK_puntoComa {
-    $$ = [new IncrementoDecremento(@1.first_line, @1.first_column, $1, '--')];
-}
+  : DECLARACION_VAR             { $$ = [$1]; }
+  | REASIGNACION TK_puntoComa   { $$ = [$1]; }
+  | IMPRIMIR TK_puntoComa       { $$ = [$1]; }
+  | SENTENCIA_SI                { $$ = [$1]; }
+  | SENTENCIA_MIENTRAS          { $$ = [$1]; }
+  | SENTENCIA_PARA              { $$ = [$1]; }
+  | SENTENCIA_HACER             { $$ = [$1]; }
+  | TK_id TK_incremento TK_puntoComa {
+      $$ = [new IncrementoDecremento(@1.first_line, @1.first_column, $1, '++')];
+    }
+  | TK_id TK_decremento TK_puntoComa {
+      $$ = [new IncrementoDecremento(@1.first_line, @1.first_column, $1, '--')];
+    }
+  | error {
+      agregarError(new Error(@1.first_line, @1.first_column, TipoError.SINTACTICO, `No se esperaba «${yytext}»`));
+      $$ = [];
+    }
+  ;
 
-
-    | error {
-        agregarError(new Error(@1.first_line, @1.first_column, TipoError.SINTACTICO, `No se esperaba «${yytext}»`));
-        $$ = [];
-      }
-    ;
 DECLARACION_VAR
     : DECLARACION_SIMPLE TK_puntoComa { $$ = $1; }
     | DECLARACION_MULTIPLE TK_puntoComa { $$ = $1; }
@@ -194,6 +219,26 @@ LISTA_O_SI_DE_LO_CONTRARIO
   | /* vacío */
       { $$ = { bloqueOSi: null, instruccionesElse: null }; }
   ;
+  SENTENCIA_MIENTRAS
+  : TK_mientras TK_parAbre EXPRESION TK_parCierra TK_llaveAbre INSTRUCCIONES TK_llaveCierra
+    { $$ = new Mientras(@1.first_line, @1.first_column, $3, $6); }
+  ;
+SENTENCIA_PARA
+  : TK_para TK_parAbre DECLARACION_VAR EXPRESION TK_puntoComa ACTUALIZACION TK_parCierra TK_llaveAbre INSTRUCCIONES TK_llaveCierra
+    { $$ = new Para(@1.first_line, @1.first_column, $3, $4, $6, $9); }
+
+  | TK_para TK_parAbre REASIGNACION TK_puntoComa EXPRESION TK_puntoComa ACTUALIZACION TK_parCierra TK_llaveAbre INSTRUCCIONES TK_llaveCierra
+    { $$ = new Para(@1.first_line, @1.first_column, [$3], $5, $7, $10); }
+;
+ACTUALIZACION
+  : REASIGNACION
+    { $$ = $1; }
+  | TK_id TK_incremento
+    { $$ = new IncrementoDecremento(@1.first_line, @1.first_column, $1, '++'); }
+  | TK_id TK_decremento
+    { $$ = new IncrementoDecremento(@1.first_line, @1.first_column, $1, '--'); }
+  ;
+
 
 LISTA_EXPRESIONES
     : EXPRESION                       { $$ = [$1]; }

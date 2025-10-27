@@ -72,12 +72,12 @@
   }
 */
 var simplicode = (function(){
-var o=function(k,v,o,l){for(o=o||{},l=k.length;l--;o[k[l]]=v);return o},$V0=[1,13],$V1=[1,9],$V2=[1,10],$V3=[1,11],$V4=[1,12],$V5=[1,19],$V6=[1,18],$V7=[1,21],$V8=[1,22],$V9=[1,23],$Va=[1,24],$Vb=[1,25],$Vc=[2,5,12,13,14,15,33,37,65,66,67,68,69,70],$Vd=[1,33],$Ve=[1,41],$Vf=[1,39],$Vg=[1,40],$Vh=[1,42],$Vi=[1,43],$Vj=[1,44],$Vk=[1,45],$Vl=[1,46],$Vm=[1,47],$Vn=[15,22,35],$Vo=[1,58],$Vp=[1,59],$Vq=[1,60],$Vr=[1,61],$Vs=[1,62],$Vt=[1,63],$Vu=[1,64],$Vv=[1,65],$Vw=[1,66],$Vx=[1,67],$Vy=[1,68],$Vz=[1,69],$VA=[1,70],$VB=[1,71],$VC=[1,72],$VD=[9,23,32,35,42,43,44,45,46,47,48,49,50,51,52,53,54,55,57,58],$VE=[9,23,32,35,58],$VF=[9,23,24,32,35,42,43,44,45,46,47,48,49,50,51,52,53,54,55,57,58],$VG=[9,23,32,35,42,43,58],$VH=[9,23,32,35,42,43,44,45,58],$VI=[1,116],$VJ=[9,23,32],$VK=[2,33],$VL=[1,132],$VM=[1,133],$VN=[23,32];
+var o=function(k,v,o,l){for(o=o||{},l=k.length;l--;o[k[l]]=v);return o},$V0=[1,13],$V1=[1,11],$V2=[1,12],$V3=[1,19],$V4=[1,20],$V5=[1,21],$V6=[1,18],$V7=[1,23],$V8=[1,24],$V9=[1,25],$Va=[1,26],$Vb=[1,27],$Vc=[2,5,14,15,33,37,41,42,68,69,70,71,72,73],$Vd=[1,35],$Ve=[1,34],$Vf=[1,43],$Vg=[1,41],$Vh=[1,42],$Vi=[1,44],$Vj=[1,45],$Vk=[1,46],$Vl=[1,47],$Vm=[1,48],$Vn=[1,49],$Vo=[15,22,35],$Vp=[2,5,14,15,33,34,37,41,42,59,62,63,64,65,66,67,68,69,70,71,72,73],$Vq=[1,62],$Vr=[1,63],$Vs=[1,64],$Vt=[1,65],$Vu=[1,66],$Vv=[1,67],$Vw=[1,68],$Vx=[1,69],$Vy=[1,70],$Vz=[1,71],$VA=[1,72],$VB=[1,73],$VC=[1,74],$VD=[1,75],$VE=[1,76],$VF=[9,23,32,35,45,46,47,48,49,50,51,52,53,54,55,56,57,58,60,61],$VG=[9,35],$VH=[9,23,32,35,57,58,61],$VI=[9,23,24,32,35,45,46,47,48,49,50,51,52,53,54,55,56,57,58,60,61],$VJ=[9,23,32,35,45,46,51,52,53,54,55,56,57,58,61],$VK=[9,23,32,35,45,46,47,48,50,51,52,53,54,55,56,57,58,61],$VL=[9,23,32,35,51,52,53,54,55,56,57,58,61],$VM=[1,130],$VN=[9,23,32],$VO=[9,23,32,35,61],$VP=[1,139],$VQ=[2,33],$VR=[1,156],$VS=[1,157],$VT=[23,32];
 var parser = {trace: function trace () { },
 yy: {},
-symbols_: {"error":2,"INICIO":3,"INSTRUCCIONES":4,"EOF":5,"INSTRUCCION":6,"DECLARACION_VAR":7,"REASIGNACION":8,"TK_puntoComa":9,"IMPRIMIR":10,"SENTENCIA_SI":11,"SENTENCIA_MIENTRAS":12,"SENTENCIA_PARA":13,"SENTENCIA_HACER":14,"TK_id":15,"TK_incremento":16,"TK_decremento":17,"DECLARACION_SIMPLE":18,"DECLARACION_MULTIPLE":19,"DECLARACION_VECTOR":20,"TIPO":21,"TK_corcheteAbre":22,"TK_corcheteCierra":23,"TK_asignacion":24,"TK_vector":25,"EXPRESION":26,"LISTA_EXPRESIONES":27,"LISTA_LISTAS_EXPRESIONES":28,"LISTA_IDS":29,"TK_con":30,"TK_valor":31,"TK_coma":32,"TK_si":33,"TK_parAbre":34,"TK_parCierra":35,"TK_llaveAbre":36,"TK_llaveCierra":37,"LISTA_O_SI_DE_LO_CONTRARIO":38,"TK_oSi":39,"TK_deLoContrario":40,"ACCESO_VECTOR":41,"TK_mas":42,"TK_menos":43,"TK_multiplicacion":44,"TK_division":45,"TK_potencia":46,"TK_modulo":47,"TK_igual":48,"TK_diferente":49,"TK_menor":50,"TK_menorIgual":51,"TK_mayor":52,"TK_mayorIgual":53,"TK_or":54,"TK_and":55,"TK_not":56,"TK_interrogacion":57,"TK_dosPuntos":58,"TK_int":59,"TK_double":60,"TK_string":61,"TK_char":62,"TK_true":63,"TK_false":64,"TK_imprimir":65,"TK_entero":66,"TK_decimal":67,"TK_booleano":68,"TK_caracter":69,"TK_cadena":70,"$accept":0,"$end":1},
-terminals_: {2:"error",5:"EOF",9:"TK_puntoComa",12:"SENTENCIA_MIENTRAS",13:"SENTENCIA_PARA",14:"SENTENCIA_HACER",15:"TK_id",16:"TK_incremento",17:"TK_decremento",22:"TK_corcheteAbre",23:"TK_corcheteCierra",24:"TK_asignacion",25:"TK_vector",30:"TK_con",31:"TK_valor",32:"TK_coma",33:"TK_si",34:"TK_parAbre",35:"TK_parCierra",36:"TK_llaveAbre",37:"TK_llaveCierra",39:"TK_oSi",40:"TK_deLoContrario",42:"TK_mas",43:"TK_menos",44:"TK_multiplicacion",45:"TK_division",46:"TK_potencia",47:"TK_modulo",48:"TK_igual",49:"TK_diferente",50:"TK_menor",51:"TK_menorIgual",52:"TK_mayor",53:"TK_mayorIgual",54:"TK_or",55:"TK_and",56:"TK_not",57:"TK_interrogacion",58:"TK_dosPuntos",59:"TK_int",60:"TK_double",61:"TK_string",62:"TK_char",63:"TK_true",64:"TK_false",65:"TK_imprimir",66:"TK_entero",67:"TK_decimal",68:"TK_booleano",69:"TK_caracter",70:"TK_cadena"},
-productions_: [0,[3,2],[3,1],[4,2],[4,1],[6,1],[6,2],[6,2],[6,1],[6,1],[6,1],[6,1],[6,3],[6,3],[6,1],[7,2],[7,2],[7,2],[20,10],[20,15],[20,8],[20,10],[19,2],[19,5],[19,4],[18,2],[18,5],[18,4],[29,1],[29,3],[11,8],[38,8],[38,4],[38,0],[27,1],[27,3],[8,3],[8,3],[26,4],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,2],[26,5],[26,3],[26,1],[26,1],[26,1],[26,1],[26,1],[26,1],[26,1],[26,1],[10,2],[41,4],[41,7],[28,3],[28,5],[21,1],[21,1],[21,1],[21,1],[21,1]],
+symbols_: {"error":2,"INICIO":3,"INSTRUCCIONES":4,"EOF":5,"INSTRUCCION":6,"DECLARACION_VAR":7,"REASIGNACION":8,"TK_puntoComa":9,"IMPRIMIR":10,"SENTENCIA_SI":11,"SENTENCIA_MIENTRAS":12,"SENTENCIA_PARA":13,"SENTENCIA_HACER":14,"TK_id":15,"TK_incremento":16,"TK_decremento":17,"DECLARACION_SIMPLE":18,"DECLARACION_MULTIPLE":19,"DECLARACION_VECTOR":20,"TIPO":21,"TK_corcheteAbre":22,"TK_corcheteCierra":23,"TK_asignacion":24,"TK_vector":25,"EXPRESION":26,"LISTA_EXPRESIONES":27,"LISTA_LISTAS_EXPRESIONES":28,"LISTA_IDS":29,"TK_con":30,"TK_valor":31,"TK_coma":32,"TK_si":33,"TK_parAbre":34,"TK_parCierra":35,"TK_llaveAbre":36,"TK_llaveCierra":37,"LISTA_O_SI_DE_LO_CONTRARIO":38,"TK_oSi":39,"TK_deLoContrario":40,"TK_mientras":41,"TK_para":42,"ACTUALIZACION":43,"ACCESO_VECTOR":44,"TK_mas":45,"TK_menos":46,"TK_multiplicacion":47,"TK_division":48,"TK_potencia":49,"TK_modulo":50,"TK_igual":51,"TK_diferente":52,"TK_menor":53,"TK_menorIgual":54,"TK_mayor":55,"TK_mayorIgual":56,"TK_or":57,"TK_and":58,"TK_not":59,"TK_interrogacion":60,"TK_dosPuntos":61,"TK_int":62,"TK_double":63,"TK_string":64,"TK_char":65,"TK_true":66,"TK_false":67,"TK_imprimir":68,"TK_entero":69,"TK_decimal":70,"TK_booleano":71,"TK_caracter":72,"TK_cadena":73,"$accept":0,"$end":1},
+terminals_: {2:"error",5:"EOF",9:"TK_puntoComa",14:"SENTENCIA_HACER",15:"TK_id",16:"TK_incremento",17:"TK_decremento",22:"TK_corcheteAbre",23:"TK_corcheteCierra",24:"TK_asignacion",25:"TK_vector",30:"TK_con",31:"TK_valor",32:"TK_coma",33:"TK_si",34:"TK_parAbre",35:"TK_parCierra",36:"TK_llaveAbre",37:"TK_llaveCierra",39:"TK_oSi",40:"TK_deLoContrario",41:"TK_mientras",42:"TK_para",45:"TK_mas",46:"TK_menos",47:"TK_multiplicacion",48:"TK_division",49:"TK_potencia",50:"TK_modulo",51:"TK_igual",52:"TK_diferente",53:"TK_menor",54:"TK_menorIgual",55:"TK_mayor",56:"TK_mayorIgual",57:"TK_or",58:"TK_and",59:"TK_not",60:"TK_interrogacion",61:"TK_dosPuntos",62:"TK_int",63:"TK_double",64:"TK_string",65:"TK_char",66:"TK_true",67:"TK_false",68:"TK_imprimir",69:"TK_entero",70:"TK_decimal",71:"TK_booleano",72:"TK_caracter",73:"TK_cadena"},
+productions_: [0,[3,2],[3,1],[4,2],[4,1],[6,1],[6,2],[6,2],[6,1],[6,1],[6,1],[6,1],[6,3],[6,3],[6,1],[7,2],[7,2],[7,2],[20,10],[20,15],[20,8],[20,10],[19,2],[19,5],[19,4],[18,2],[18,5],[18,4],[29,1],[29,3],[11,8],[38,8],[38,4],[38,0],[12,7],[13,10],[13,11],[43,1],[43,2],[43,2],[27,1],[27,3],[8,3],[8,3],[26,4],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,3],[26,2],[26,5],[26,3],[26,1],[26,1],[26,1],[26,1],[26,1],[26,1],[26,1],[26,1],[10,2],[44,4],[44,7],[28,3],[28,5],[21,1],[21,1],[21,1],[21,1],[21,1]],
 performAction: function anonymous(yytext, yyleng, yylineno, yy, yystate /* action[1] */, $$ /* vstack */, _$ /* lstack */) {
 /* this == yyval */
 
@@ -92,32 +92,32 @@ break;
 case 3:
  this.$ = $$[$0-1].concat($$[$0]); 
 break;
-case 4: case 5: case 63:
+case 4: case 37: case 69:
  this.$ = $$[$0]; 
+break;
+case 5: case 8: case 9: case 10: case 11: case 28: case 40:
+ this.$ = [$$[$0]]; 
 break;
 case 6: case 7:
  this.$ = [$$[$0-1]]; 
 break;
-case 8: case 9: case 10: case 11: case 28: case 34:
- this.$ = [$$[$0]]; 
-break;
 case 12:
 
-    this.$ = [new IncrementoDecremento(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], '++')];
-
+      this.$ = [new IncrementoDecremento(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], '++')];
+    
 break;
 case 13:
 
-    this.$ = [new IncrementoDecremento(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], '--')];
-
+      this.$ = [new IncrementoDecremento(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], '--')];
+    
 break;
 case 14:
 
-        agregarError(new Error(_$[$0].first_line, _$[$0].first_column, TipoError.SINTACTICO, `No se esperaba «${yytext}»`));
-        this.$ = [];
-      
+      agregarError(new Error(_$[$0].first_line, _$[$0].first_column, TipoError.SINTACTICO, `No se esperaba «${yytext}»`));
+      this.$ = [];
+    
 break;
-case 15: case 16: case 17: case 55:
+case 15: case 16: case 17: case 61:
  this.$ = $$[$0-1]; 
 break;
 case 18:
@@ -158,7 +158,7 @@ break;
 case 27:
  this.$ = [new DeclaracionID(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-2], $$[$0-3], $$[$0])]; 
 break;
-case 29: case 35:
+case 29: case 41:
  this.$ = $$[$0-2].concat([$$[$0]]); 
 break;
 case 30:
@@ -176,85 +176,100 @@ break;
 case 33:
  this.$ = { bloqueOSi: null, instruccionesElse: null }; 
 break;
-case 36:
- this.$ = new Reasignacion(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], $$[$0]); 
+case 34:
+ this.$ = new Mientras(_$[$0-6].first_line, _$[$0-6].first_column, $$[$0-4], $$[$0-1]); 
 break;
-case 37:
- this.$ = new ReasignacionVector(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], $$[$0]); 
+case 35:
+ this.$ = new Para(_$[$0-9].first_line, _$[$0-9].first_column, $$[$0-7], $$[$0-6], $$[$0-4], $$[$0-1]); 
+break;
+case 36:
+ this.$ = new Para(_$[$0-10].first_line, _$[$0-10].first_column, [$$[$0-8]], $$[$0-6], $$[$0-4], $$[$0-1]); 
 break;
 case 38:
+ this.$ = new IncrementoDecremento(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], '++'); 
+break;
+case 39:
+ this.$ = new IncrementoDecremento(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0-1], '--'); 
+break;
+case 42:
+ this.$ = new Reasignacion(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], $$[$0]); 
+break;
+case 43:
+ this.$ = new ReasignacionVector(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], $$[$0]); 
+break;
+case 44:
  this.$ = new Casteo(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-2], $$[$0]); 
 break;
-case 39: case 40: case 41: case 42: case 43: case 44:
+case 45: case 46: case 47: case 48: case 49: case 50:
  this.$ = new Aritmetico(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], $$[$0-1], $$[$0]); 
 break;
-case 45: case 46: case 47: case 48: case 49: case 50:
+case 51: case 52: case 53: case 54: case 55: case 56:
  this.$ = new Relacional(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], $$[$0-1], $$[$0]); 
 break;
-case 51: case 52:
+case 57: case 58:
  this.$ = new Logico(_$[$0-2].first_line, _$[$0-2].first_column, $$[$0-2], $$[$0-1], $$[$0]); 
 break;
-case 53:
+case 59:
  this.$ = new Logico(_$[$0-1].first_line, _$[$0-1].first_column, null, $$[$0-1], $$[$0]); 
 break;
-case 54:
+case 60:
  this.$ = new Ternario(_$[$0-4].first_line, _$[$0-4].first_column, $$[$0-4], $$[$0-2], $$[$0]); 
 break;
-case 56:
+case 62:
  this.$ = new AccesoID(_$[$0].first_line, _$[$0].first_column, $$[$0]); 
 break;
-case 57:
+case 63:
  this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_column, Number($$[$0]), Tipo.ENTERO); 
 break;
-case 58:
+case 64:
  this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_column, parseFloat($$[$0]), Tipo.DECIMAL); 
 break;
-case 59:
+case 65:
  this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_column, $$[$0], Tipo.CADENA); 
 break;
-case 60:
+case 66:
  this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_column, $$[$0], Tipo.CARACTER); 
 break;
-case 61:
+case 67:
  this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_column, true, Tipo.BOOLEANO); 
 break;
-case 62:
+case 68:
  this.$ = new Primitivo(_$[$0].first_line, _$[$0].first_column, false, Tipo.BOOLEANO); 
 break;
-case 64:
+case 70:
  this.$ = new Imprimir(_$[$0-1].first_line, _$[$0-1].first_column, $$[$0]); 
 break;
-case 65:
+case 71:
  this.$ = new AccesoVector(_$[$0-3].first_line, _$[$0-3].first_column, $$[$0-3], [$$[$0-1]]); 
 break;
-case 66:
+case 72:
  this.$ = new AccesoVector(_$[$0-6].first_line, _$[$0-6].first_column, $$[$0-6], [$$[$0-4], $$[$0-1]]); 
 break;
-case 67:
+case 73:
  this.$ = [ $$[$0-1] ]; 
 break;
-case 68:
+case 74:
  this.$ = $$[$0-4].concat([ $$[$0-1] ]); 
 break;
-case 69:
+case 75:
  this.$ = Tipo.ENTERO; 
 break;
-case 70:
+case 76:
  this.$ = Tipo.DECIMAL; 
 break;
-case 71:
+case 77:
  this.$ = Tipo.BOOLEANO; 
 break;
-case 72:
+case 78:
  this.$ = Tipo.CARACTER; 
 break;
-case 73:
+case 79:
  this.$ = Tipo.CADENA; 
 break;
 }
 },
-table: [{2:$V0,3:1,4:2,5:[1,3],6:4,7:5,8:6,10:7,11:8,12:$V1,13:$V2,14:$V3,15:$V4,18:14,19:15,20:16,21:20,33:$V5,41:17,65:$V6,66:$V7,67:$V8,68:$V9,69:$Va,70:$Vb},{1:[3]},{2:$V0,5:[1,26],6:27,7:5,8:6,10:7,11:8,12:$V1,13:$V2,14:$V3,15:$V4,18:14,19:15,20:16,21:20,33:$V5,41:17,65:$V6,66:$V7,67:$V8,68:$V9,69:$Va,70:$Vb},{1:[2,2]},o($Vc,[2,4]),o($Vc,[2,5]),{9:[1,28]},{9:[1,29]},o($Vc,[2,8]),o($Vc,[2,9]),o($Vc,[2,10]),o($Vc,[2,11]),{16:[1,30],17:[1,31],22:$Vd,24:[1,32]},o($Vc,[2,14]),{9:[1,34]},{9:[1,35]},{9:[1,36]},{24:[1,37]},{15:$Ve,26:38,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{34:[1,49]},{15:[1,50],22:[1,52],29:51},o($Vn,[2,69]),o($Vn,[2,70]),o($Vn,[2,71]),o($Vn,[2,72]),o($Vn,[2,73]),{1:[2,1]},o($Vc,[2,3]),o($Vc,[2,6]),o($Vc,[2,7]),{9:[1,53]},{9:[1,54]},{15:$Ve,26:55,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:56,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},o($Vc,[2,15]),o($Vc,[2,16]),o($Vc,[2,17]),{15:$Ve,26:57,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{9:[2,64],42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC},{15:$Ve,21:73,26:74,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm,66:$V7,67:$V8,68:$V9,69:$Va,70:$Vb},{15:$Ve,26:75,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},o($VD,[2,56],{22:$Vd}),o($VD,[2,57]),o($VD,[2,58]),o($VD,[2,59]),o($VD,[2,60]),o($VD,[2,61]),o($VD,[2,62]),o($VD,[2,63]),{15:$Ve,26:76,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{9:[2,25],24:[1,78],30:[1,77],32:[2,28]},{9:[2,22],24:[1,80],30:[1,79],32:[1,81]},{23:[1,82]},o($Vc,[2,12]),o($Vc,[2,13]),{9:[2,36],42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC},{23:[1,83],42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC},{9:[2,37],42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC},{15:$Ve,26:84,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:85,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:86,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:87,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:88,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:89,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:90,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:91,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:92,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:93,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:94,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:95,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:96,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:97,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:98,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{35:[1,99]},{35:[1,100],42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC},o($VE,[2,53],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),{35:[1,101],42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC},{31:[1,102]},{15:$Ve,26:103,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{31:[1,104]},{15:$Ve,26:106,27:105,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:[1,107]},{15:[1,108],22:[1,109]},o($VF,[2,65],{22:[1,110]}),o($VG,[2,39],{44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o($VG,[2,40],{44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o($VH,[2,41],{46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o($VH,[2,42],{46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o($VE,[2,43],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o($VE,[2,44],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o($VE,[2,45],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o($VE,[2,46],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o($VE,[2,47],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o($VE,[2,48],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o($VE,[2,49],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o($VE,[2,50],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o($VE,[2,51],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o($VE,[2,52],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC,58:[1,111]},{15:$Ve,26:112,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},o($VD,[2,55]),{36:[1,113]},{15:$Ve,26:114,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{9:[2,27],42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC},{15:$Ve,26:106,27:115,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{9:[2,24],32:$VI},o($VJ,[2,34],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),o([9,24,30,32],[2,29]),{24:[1,117]},{23:[1,118]},{15:$Ve,26:119,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{15:$Ve,26:120,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},o($VE,[2,38],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),{2:$V0,4:121,6:4,7:5,8:6,10:7,11:8,12:$V1,13:$V2,14:$V3,15:$V4,18:14,19:15,20:16,21:20,33:$V5,41:17,65:$V6,66:$V7,67:$V8,68:$V9,69:$Va,70:$Vb},{9:[2,26],42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC},{9:[2,23],32:$VI},{15:$Ve,26:122,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{22:[1,124],25:[1,123]},{15:[1,125]},{23:[1,126],42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC},o($VE,[2,54],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),{2:$V0,6:27,7:5,8:6,10:7,11:8,12:$V1,13:$V2,14:$V3,15:$V4,18:14,19:15,20:16,21:20,33:$V5,37:[1,127],41:17,65:$V6,66:$V7,67:$V8,68:$V9,69:$Va,70:$Vb},o($VJ,[2,35],{42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC}),{21:128,66:$V7,67:$V8,68:$V9,69:$Va,70:$Vb},{15:$Ve,26:106,27:129,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{24:[1,130]},o($VF,[2,66]),o($Vc,$VK,{38:131,39:$VL,40:$VM}),{22:[1,134]},{23:[1,135],32:$VI},{22:[1,137],25:[1,136]},o($Vc,[2,30]),{34:[1,138]},{36:[1,139]},{15:$Ve,26:140,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{9:[2,20]},{21:141,66:$V7,67:$V8,68:$V9,69:$Va,70:$Vb},{22:[1,143],28:142},{15:$Ve,26:144,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{2:$V0,4:145,6:4,7:5,8:6,10:7,11:8,12:$V1,13:$V2,14:$V3,15:$V4,18:14,19:15,20:16,21:20,33:$V5,41:17,65:$V6,66:$V7,67:$V8,68:$V9,69:$Va,70:$Vb},{23:[1,146],42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC},{22:[1,147]},{23:[1,148],32:[1,149]},{15:$Ve,26:106,27:150,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{35:[1,151],42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC},{2:$V0,6:27,7:5,8:6,10:7,11:8,12:$V1,13:$V2,14:$V3,15:$V4,18:14,19:15,20:16,21:20,33:$V5,37:[1,152],41:17,65:$V6,66:$V7,67:$V8,68:$V9,69:$Va,70:$Vb},{9:[2,18]},{15:$Ve,26:153,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},{9:[2,21]},{22:[1,154]},{23:[1,155],32:$VI},{36:[1,156]},o($Vc,[2,32]),{23:[1,157],42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC},{15:$Ve,26:106,27:158,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},o($VN,[2,67]),{2:$V0,4:159,6:4,7:5,8:6,10:7,11:8,12:$V1,13:$V2,14:$V3,15:$V4,18:14,19:15,20:16,21:20,33:$V5,41:17,65:$V6,66:$V7,67:$V8,68:$V9,69:$Va,70:$Vb},{22:[1,160]},{23:[1,161],32:$VI},{2:$V0,6:27,7:5,8:6,10:7,11:8,12:$V1,13:$V2,14:$V3,15:$V4,18:14,19:15,20:16,21:20,33:$V5,37:[1,162],41:17,65:$V6,66:$V7,67:$V8,68:$V9,69:$Va,70:$Vb},{15:$Ve,26:163,34:$Vf,41:48,56:$Vg,59:$Vh,60:$Vi,61:$Vj,62:$Vk,63:$Vl,64:$Vm},o($VN,[2,68]),o($Vc,$VK,{38:164,39:$VL,40:$VM}),{23:[1,165],42:$Vo,43:$Vp,44:$Vq,45:$Vr,46:$Vs,47:$Vt,48:$Vu,49:$Vv,50:$Vw,51:$Vx,52:$Vy,53:$Vz,54:$VA,55:$VB,57:$VC},o($Vc,[2,31]),{9:[2,19]}],
-defaultActions: {3:[2,2],26:[2,1],135:[2,20],146:[2,18],148:[2,21],165:[2,19]},
+table: [{2:$V0,3:1,4:2,5:[1,3],6:4,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{1:[3]},{2:$V0,5:[1,28],6:29,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{1:[2,2]},o($Vc,[2,4]),o($Vc,[2,5]),{9:[1,30]},{9:[1,31]},o($Vc,[2,8]),o($Vc,[2,9]),o($Vc,[2,10]),o($Vc,[2,11]),{16:[1,32],17:[1,33],22:$Vd,24:$Ve},o($Vc,[2,14]),{9:[1,36]},{9:[1,37]},{9:[1,38]},{24:[1,39]},{15:$Vf,26:40,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{34:[1,51]},{34:[1,52]},{34:[1,53]},{15:[1,54],22:[1,56],29:55},o($Vo,[2,75]),o($Vo,[2,76]),o($Vo,[2,77]),o($Vo,[2,78]),o($Vo,[2,79]),{1:[2,1]},o($Vc,[2,3]),o($Vc,[2,6]),o($Vc,[2,7]),{9:[1,57]},{9:[1,58]},{15:$Vf,26:59,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:60,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},o($Vp,[2,15]),o($Vp,[2,16]),o($Vp,[2,17]),{15:$Vf,26:61,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{9:[2,70],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},{15:$Vf,21:77,26:78,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{15:$Vf,26:79,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},o($VF,[2,62],{22:$Vd}),o($VF,[2,63]),o($VF,[2,64]),o($VF,[2,65]),o($VF,[2,66]),o($VF,[2,67]),o($VF,[2,68]),o($VF,[2,69]),{15:$Vf,26:80,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:81,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{7:82,8:83,15:[1,84],18:14,19:15,20:16,21:22,44:17,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{9:[2,25],24:[1,86],30:[1,85],32:[2,28]},{9:[2,22],24:[1,88],30:[1,87],32:[1,89]},{23:[1,90]},o($Vc,[2,12]),o($Vc,[2,13]),o($VG,[2,42],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE}),{23:[1,91],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},o($VG,[2,43],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE}),{15:$Vf,26:92,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:93,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:94,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:95,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:96,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:97,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:98,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:99,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:100,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:101,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:102,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:103,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:104,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:105,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:106,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{35:[1,107]},{35:[1,108],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},o($VH,[2,59],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,60:$VE}),{35:[1,109],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},{35:[1,110],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},{15:$Vf,26:111,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{9:[1,112]},{22:$Vd,24:$Ve},{31:[1,113]},{15:$Vf,26:114,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{31:[1,115]},{15:$Vf,26:117,27:116,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:[1,118]},{15:[1,119],22:[1,120]},o($VI,[2,71],{22:[1,121]}),o($VJ,[2,45],{47:$Vs,48:$Vt,49:$Vu,50:$Vv,60:$VE}),o($VJ,[2,46],{47:$Vs,48:$Vt,49:$Vu,50:$Vv,60:$VE}),o($VK,[2,47],{49:$Vu,60:$VE}),o($VK,[2,48],{49:$Vu,60:$VE}),o($VK,[2,49],{49:$Vu,60:$VE}),o($VK,[2,50],{49:$Vu,60:$VE}),o($VL,[2,51],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,60:$VE}),o($VL,[2,52],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,60:$VE}),o($VL,[2,53],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,60:$VE}),o($VL,[2,54],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,60:$VE}),o($VL,[2,55],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,60:$VE}),o($VL,[2,56],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,60:$VE}),o([9,23,32,35,57,61],[2,57],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,58:$VD,60:$VE}),o($VH,[2,58],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,60:$VE}),{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE,61:[1,122]},{15:$Vf,26:123,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},o($VF,[2,61]),{36:[1,124]},{36:[1,125]},{9:[1,126],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},{15:$Vf,26:127,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:128,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{9:[2,27],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},{15:$Vf,26:117,27:129,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{9:[2,24],32:$VM},o($VN,[2,40],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE}),o([9,24,30,32],[2,29]),{24:[1,131]},{23:[1,132]},{15:$Vf,26:133,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{15:$Vf,26:134,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},o($VO,[2,44],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE}),{2:$V0,4:135,6:4,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{2:$V0,4:136,6:4,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{8:138,15:$VP,43:137,44:17},{9:[1,140],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},{9:[2,26],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},{9:[2,23],32:$VM},{15:$Vf,26:141,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{22:[1,143],25:[1,142]},{15:[1,144]},{23:[1,145],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},o($VO,[2,60],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE}),{2:$V0,6:29,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,37:[1,146],41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{2:$V0,6:29,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,37:[1,147],41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{35:[1,148]},{35:[2,37]},{16:[1,149],17:[1,150],22:$Vd,24:$Ve},{8:138,15:$VP,43:151,44:17},o($VN,[2,41],{45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE}),{21:152,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{15:$Vf,26:117,27:153,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{24:[1,154]},o($VI,[2,72]),o($Vc,$VQ,{38:155,39:$VR,40:$VS}),o($Vc,[2,34]),{36:[1,158]},{35:[2,38]},{35:[2,39]},{35:[1,159]},{22:[1,160]},{23:[1,161],32:$VM},{22:[1,163],25:[1,162]},o($Vc,[2,30]),{34:[1,164]},{36:[1,165]},{2:$V0,4:166,6:4,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{36:[1,167]},{15:$Vf,26:168,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{9:[2,20]},{21:169,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{22:[1,171],28:170},{15:$Vf,26:172,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{2:$V0,4:173,6:4,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{2:$V0,6:29,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,37:[1,174],41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{2:$V0,4:175,6:4,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{23:[1,176],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},{22:[1,177]},{23:[1,178],32:[1,179]},{15:$Vf,26:117,27:180,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{35:[1,181],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},{2:$V0,6:29,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,37:[1,182],41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},o($Vc,[2,35]),{2:$V0,6:29,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,37:[1,183],41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{9:[2,18]},{15:$Vf,26:184,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},{9:[2,21]},{22:[1,185]},{23:[1,186],32:$VM},{36:[1,187]},o($Vc,[2,32]),o($Vc,[2,36]),{23:[1,188],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},{15:$Vf,26:117,27:189,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},o($VT,[2,73]),{2:$V0,4:190,6:4,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{22:[1,191]},{23:[1,192],32:$VM},{2:$V0,6:29,7:5,8:6,10:7,11:8,12:9,13:10,14:$V1,15:$V2,18:14,19:15,20:16,21:22,33:$V3,37:[1,193],41:$V4,42:$V5,44:17,68:$V6,69:$V7,70:$V8,71:$V9,72:$Va,73:$Vb},{15:$Vf,26:194,34:$Vg,44:50,59:$Vh,62:$Vi,63:$Vj,64:$Vk,65:$Vl,66:$Vm,67:$Vn},o($VT,[2,74]),o($Vc,$VQ,{38:195,39:$VR,40:$VS}),{23:[1,196],45:$Vq,46:$Vr,47:$Vs,48:$Vt,49:$Vu,50:$Vv,51:$Vw,52:$Vx,53:$Vy,54:$Vz,55:$VA,56:$VB,57:$VC,58:$VD,60:$VE},o($Vc,[2,31]),{9:[2,19]}],
+defaultActions: {3:[2,2],28:[2,1],138:[2,37],149:[2,38],150:[2,39],161:[2,20],176:[2,18],178:[2,21],196:[2,19]},
 parseError: function parseError (str, hash) {
     if (hash.recoverable) {
         this.trace(str);
@@ -870,43 +885,63 @@ case 5:return 39;
 break;
 case 6:return 40;
 break;
-case 7:return 'TK_mientras';
+case 7:return 41;
 break;
 case 8:return 'TK_hacer';
 break;
-case 9:return 'TK_para';
+case 9:return 42;
 break;
 case 10:return 'TK_hastaQue';
 break;
-case 11:return 66;
+case 11:return 69;
 break;
-case 12:return 67;
+case 12:return 70;
 break;
-case 13:return 68;
+case 13:return 71;
 break;
-case 14:return 69;
+case 14:return 72;
 break;
-case 15:return 70;
+case 15:return 73;
 break;
 case 16:return 30;
 break;
 case 17:return 31;
 break;
-case 18:return 63;
+case 18:return 66;
 break;
-case 19:return 64;
+case 19:return 67;
 break;
-case 20:return 65;
+case 20:return 68;
 break;
 case 21:return 25;
 break;
-case 22:yy_.yytext = yy_.yytext.slice(1, -1); return 61;
+case 22:
+  // Quita las comillas externas
+  yy_.yytext = yy_.yytext.slice(1, -1);
+  // Reemplaza secuencias de escape
+  yy_.yytext = yy_.yytext
+    .replace(/\\n/g, '\n')
+    .replace(/\\t/g, '\t')
+    .replace(/\\'/g, "'")
+    .replace(/\\"/g, '"')
+    .replace(/\\\\/g, '\\');
+  return 64;
+
 break;
-case 23:yy_.yytext = yy_.yytext.slice(1, -1); return 62;
+case 23:
+  yy_.yytext = yy_.yytext.slice(1, -1);
+  yy_.yytext = yy_.yytext
+    .replace(/\\n/g, '\n')
+    .replace(/\\t/g, '\t')
+    .replace(/\\'/g, "'")
+    .replace(/\\"/g, '"')
+    .replace(/\\\\/g, '\\');
+  return 65;
+
 break;
-case 24:return 60;
+case 24:return 63;
 break;
-case 25:return 59;
+case 25:return 62;
 break;
 case 26:return 15;
 break;
@@ -916,15 +951,15 @@ case 28:return 17;
 break;
 case 29:return 32;
 break;
-case 30:return 42;
+case 30:return 45;
 break;
-case 31:return 43;
+case 31:return 46;
 break;
-case 32:return 44;
+case 32:return 47;
 break;
-case 33:return 45;
+case 33:return 48;
 break;
-case 34:return 48;
+case 34:return 51;
 break;
 case 35:return 24;
 break;
@@ -934,29 +969,29 @@ case 37:return 35;
 break;
 case 38:return 9;
 break;
-case 39:return 47;
+case 39:return 50;
 break;
-case 40:return 46;
+case 40:return 49;
 break;
-case 41:return 57;
+case 41:return 60;
 break;
-case 42:return 58;
+case 42:return 61;
 break;
-case 43:return 54;
+case 43:return 57;
 break;
-case 44:return 55;
+case 44:return 58;
 break;
-case 45:return 56;
+case 45:return 59;
 break;
-case 46:return 49;
+case 46:return 52;
 break;
-case 47:return 51;
+case 47:return 54;
 break;
-case 48:return 53;
+case 48:return 56;
 break;
-case 49:return 50;
+case 49:return 53;
 break;
-case 50:return 52;
+case 50:return 55;
 break;
 case 51:return 22;
 break;
